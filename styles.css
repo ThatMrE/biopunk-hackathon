@@ -12,14 +12,14 @@
   --panel:#0d1108;
   --ink:#e6e9da;
   --ink-dim:#aeb69d;
-  --muted:#767f65;
+  --muted:#8d9b74; /* quiet labels; AA on panel and the CTA tint */
   --line:rgba(255,255,255,.09);
   --line-acid:rgba(184,242,26,.22);
 
   --acid:#b8f21a;      /* the one accent — toxic/acid green */
   --acid-2:#ccff45;
   --acid-deep:#7fa80f;
-  --blood:#c9215d;     /* rare danger/crimson accent */
+  --blood:#e45b78;     /* crimson text on dark surfaces; AA */
   --amber:#e0a80f;
 
   --maxw:1180px;
@@ -101,6 +101,7 @@ p{margin:0 0 1rem}
   color:var(--ink-dim);padding:8px 11px;border-radius:3px;transition:.16s}
 .nav__links a:hover{color:var(--acid)}
 .nav__links a.active{color:var(--acid)}
+.nav__links a.btn--primary,.nav__links a.btn--primary:hover{color:#0a0d05}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:5px;color:var(--acid);padding:7px 12px;font-size:1.05rem;cursor:pointer}
 
 /* ---------- buttons ---------- */
@@ -111,7 +112,7 @@ p{margin:0 0 1rem}
 .btn--primary:hover{background:var(--acid-2);transform:translateY(-2px)}
 .btn--ghost{background:transparent;border-color:var(--line-acid);color:var(--acid)}
 .btn--ghost:hover{border-color:var(--acid);background:rgba(184,242,26,.07)}
-.btn--blood{background:var(--blood);color:#fff}
+.btn--blood{background:#c9215d;color:#fff}
 .btn--blood:hover{transform:translateY(-2px)}
 .btn--sm{padding:9px 15px;font-size:.72rem}
 
@@ -285,7 +286,9 @@ ul.cross li::before{content:"✕";color:var(--blood)}
 .cta-band p{color:var(--ink-dim);max-width:580px;margin:0 auto 26px}
 .signup{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:480px;margin:0 auto}
 .signup input{flex:1;min-width:220px;padding:13px 16px;border-radius:3px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-family:var(--font-mono);font-size:.85rem}
-.signup input:focus{outline:none;border-color:var(--acid)}
+.signup input::placeholder{color:var(--muted);opacity:1}
+.signup input:focus-visible{outline:2px solid var(--acid);outline-offset:2px;border-color:var(--acid)}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 
 /* footer */
 .footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:40px;background:var(--bg-2)}
